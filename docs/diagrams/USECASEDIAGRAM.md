@@ -1,3 +1,6 @@
+# Use-case диаграмма
+
+```mermaid
 flowchart LR
     %% Акторы
     User(["👤 Научный сотрудник / Практикант"])
@@ -42,3 +45,4 @@ flowchart LR
     %% Взаимодействие с внешней средой
     UC_Export --- Storage
     UC_Diff --- Storage
+```
