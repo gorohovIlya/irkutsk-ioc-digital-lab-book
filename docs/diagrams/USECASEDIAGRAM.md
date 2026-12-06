@@ -5,7 +5,7 @@ flowchart LR
     %% Акторы
     User(["👤 Научный сотрудник / Практикант"])
     Head(["👔 Руководитель подразделения"])
-    Storage[("💾 Внешний носитель / Сервер")]
+    ExtStorage[("💾 Внешний носитель / Сервер")]
 
     %% Границы системы
     subgraph System ["Система «Электронный лабораторный журнал»"]
@@ -33,16 +33,17 @@ flowchart LR
     User --> UC_Diff
     User --> UC_Filter
 
-    %% Включения (include)
-    UC_CreateExp -.->|"&lt;&lt;include&gt;&gt;"| UC_Reagents
-    UC_CreateExp -.->|"&lt;&lt;extend&gt;&gt;"| UC_ImportFiles
+    %% Включения и расширения (include / extend)
+    UC_CreateExp -.->|"<<include>>"| UC_Reagents
+    UC_CreateExp -.->|"<<extend>>"| UC_ImportFiles
 
-    %% Связи руководителя (наследует права пользователя + свои)
-    Head ---|> User
+    %% Связи руководителя
+    Head -->|наследует права| User
     Head --> UC_Stats
     Head --> UC_ManageGroup
 
     %% Взаимодействие с внешней средой
-    UC_Export --- Storage
-    UC_Diff --- Storage
+    UC_Export --- ExtStorage
+    UC_Diff --- ExtStorage
+
 ```
