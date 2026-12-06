@@ -1,3 +1,6 @@
+# Диаграмма классов
+
+```mermaid
 classDiagram
     direction TB
 
@@ -140,3 +143,4 @@ classDiagram
     ArchiveSyncService ..> IStorageRepository : использует
     ExperimentFilterService ..> IStorageRepository : использует
     StatisticsService ..> IStorageRepository : использует
+```
