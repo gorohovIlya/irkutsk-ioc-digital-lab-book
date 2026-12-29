@@ -1,5 +1,4 @@
 from core.abstract_dto import AbstractDto
-from core.exception import OperationException
 from core.validator import Validator
 from models.user_model import UserModel
 
@@ -10,9 +9,7 @@ class UserDto(AbstractDto):
     __name: str = ""
     __lastname: str = ""
     __patronymic: str = ""
-    __post_code: str = ""
-    __subdivision_code: str = ""
-    __email: str = ""
+    __login: str = ""
     __password: str = ""
     __min_length: int = 8
 
@@ -53,33 +50,13 @@ class UserDto(AbstractDto):
         self.__patronymic = value.strip()
 
     @property
-    def post_code(self):
-        return self.__post_code
+    def login(self):
+        return self.__login
 
-    @post_code.setter
-    def post_code(self, value: str):
-        Validator.validate(value, str, "post_code")
-        self.__post_code = value.strip()
-
-    @property
-    def subdivision_code(self):
-        return self.__subdivision_code
-
-    @subdivision_code.setter
-    def subdivision_code(self, value: str):
-        Validator.validate(value, str, "subdivision_code")
-        self.__subdivision_code = value.strip()
-
-    @property
-    def email(self):
-        return self.__email
-
-    @email.setter
-    def email(self, value: str):
-        Validator.validate(value, str, "email")
-        value = value.strip()
-        Validator.check_email(value, "email")
-        self.__email = value
+    @login.setter
+    def login(self, value: str):
+        Validator.validate(value, str, "login")
+        self.__login = value.strip()
 
     @property
     def password(self):
@@ -89,7 +66,6 @@ class UserDto(AbstractDto):
     def password(self, value: str):
         Validator.validate(value, str, "password")
         value = value.strip()
-        Validator.validate(value, str, "password")
         Validator.incorrect_min_length(value, "password", min_len=self.__min_length)
         self.__password = value
 
@@ -101,14 +77,7 @@ class UserDto(AbstractDto):
         dto.name = source.name
         dto.lastname = source.lastname
         dto.patronymic = source.patronymic
-
-        if source.post is not None:
-            dto.post_code = source.post.unique_code
-
-        if source.subdivision is not None:
-            dto.subdivision_code = source.subdivision.unique_code
-
-        dto.email = source.email
+        dto.login = source.login
         dto.password = source.password
 
         return dto
@@ -118,7 +87,7 @@ class UserDto(AbstractDto):
             source,
             (
                 "unique_code", "name", "lastname", "patronymic",
-                "post_code", "subdivision_code", "email", "password",
+                "login", "password",
             ),
             "source",
         )
@@ -127,14 +96,12 @@ class UserDto(AbstractDto):
         self.name = source["name"]
         self.lastname = source["lastname"]
         self.patronymic = source["patronymic"]
-        self.post_code = source["post_code"]
-        self.subdivision_code = source["subdivision_code"]
-        self.email = source["email"]
+        self.login = source["login"]
         self.password = source["password"]
 
         return self
 
-    def mapping(self, cache:dict):
+    def mapping(self, cache: dict):
         super().mapping(cache)
 
         domain = UserModel()
@@ -142,17 +109,8 @@ class UserDto(AbstractDto):
         domain.name = self.name
         domain.lastname = self.lastname
         domain.patronymic = self.patronymic
-
-        if self.post_code not in cache.keys():
-            raise OperationException("mapping", f"Невозможно получить объект с кодом {self.post_code} из хранилища!")
-
-        if self.subdivision_code not in cache.keys():
-            raise OperationException("mapping", f"Невозможно получить объект с кодом {self.subdivision_code} из хранилища!")
-
-        domain.post = cache[self.post_code]
-        domain.subdivision = cache[self.subdivision_code]
-        domain.email = self.email
+        domain.login = self.login
         domain.password = self.password
-        cache[ domain.unique_code ] = domain
+        cache[domain.unique_code] = domain
 
         return domain

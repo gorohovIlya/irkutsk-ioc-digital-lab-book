@@ -1,10 +1,9 @@
 from core.abstract_dto import AbstractDto
-from models.post_model import PostModel
 from core.validator import Validator
+from models.group_model import GroupModel
 
 
-class PostDto(AbstractDto):
-
+class GroupDto(AbstractDto):
     __unique_code: str = ""
     __name: str = ""
 
@@ -18,18 +17,18 @@ class PostDto(AbstractDto):
         self.__unique_code = value.strip()
 
     @property
-    def name(self):
+    def name(self) -> str:
         return self.__name
 
     @name.setter
-    def name(self, value: str):
+    def name(self, value: str) -> None:
         Validator.validate(value, str, "name")
         self.__name = value.strip()
 
-    def from_domain_model(self, source: PostModel):
-        Validator.validate(source, PostModel, "from_domain_model")
+    def from_domain_model(self, source: GroupModel):
+        Validator.validate(source, GroupModel, "from_domain_model")
 
-        dto = PostDto()
+        dto = GroupDto()
         dto.unique_code = source.unique_code
         dto.name = source.name
 
@@ -43,13 +42,13 @@ class PostDto(AbstractDto):
 
         return self
 
-    def mapping(self, cache:dict):
+    def mapping(self, cache: dict):
         super().mapping(cache)
 
-        domain = PostModel()
+        domain = GroupModel()
         domain.unique_code = self.unique_code
         domain.name = self.name
 
-        cache[ domain.unique_code ] = domain
+        cache[domain.unique_code] = domain
 
         return domain

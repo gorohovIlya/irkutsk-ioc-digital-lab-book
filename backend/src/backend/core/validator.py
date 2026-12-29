@@ -3,7 +3,7 @@ from .exception import (
     MaxLengthException,
     MinLengthException,
     LengthException,
-    ValidationExecption,
+    ValidationException,
     FileException,
     EmptyFileException,
     IncorrectEmail,
@@ -48,7 +48,7 @@ class Validator:
     def digit_validate(value, field="field"):
         Validator.validate(value, str, field)
         if not value.isdigit():
-            raise ValidationExecption(field, "Аргумент должен содержать только числовые значения")
+            raise ValidationException(field, "Аргумент должен содержать только числовые значения")
 
     @staticmethod
     def no_lower_that_zero_validate(value, field="field"):

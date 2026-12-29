@@ -1,3 +1,5 @@
+from typing import Optional
+
 from .abstract_model import AbstractModel
 from .validator import Validator
 
@@ -7,9 +9,10 @@ class EntityModel(AbstractModel):
     __name: str = ""
     __max_length: int = 150
 
-    def __init__(self, name: str = "") -> None:
+    def __init__(self, name: Optional[str] = None) -> None:
         super().__init__()
-        self.name = name
+        if name is not None:
+            self.name = name
 
     @property
     def name(self) -> str:
